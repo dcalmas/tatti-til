@@ -89,6 +89,10 @@ flutter_native_splash:
   ios: true
 
 flutter:
+  # Keep every iOS plugin on CocoaPods: google_mobile_ads' pod depends on the
+  # webview_flutter_wkwebview pod, which SPM mode leaves out of the Podfile.
+  config:
+    enable-swift-package-manager: false
   uses-material-design: true
   assets:
    - assets/animations/
