@@ -31,7 +31,6 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
         autoPlay: true,
         mute: false,
         loop: false,
-        forceHD: true, // HD сапасына басымдық беру
         enableCaption: true,
         controlsVisibleAtStart: true,
       ),
