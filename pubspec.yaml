@@ -75,6 +75,13 @@ dev_dependencies:
   flutter_launcher_icons: ^0.13.1
   flutter_native_splash: ^2.4.0
 
+dependency_overrides:
+  # Google Play rejects updates built on Play Billing Library < 8; 0.5.0 is the
+  # first release on Billing 8. Later 0.5.x need Flutter 3.44 (Codemagic is
+  # pinned to 3.41.9). Overridden because in_app_purchase 3.2.x still asks for
+  # ^0.4.0 and moving it would also bump StoreKit on iOS.
+  in_app_purchase_android: 0.5.0
+
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
