@@ -1,6 +1,56 @@
 # Tatti Til (com.tattitil.app) iOS release build for App Store Connect.
 # Version and build number come from pubspec.yaml (version: X.Y.Z+N).
 workflows:
+  # One-off: creates the App Store provisioning profile for com.tattitil.app
+  # with the dcapp API key, using the existing distribution certificates
+  # (their private keys are already stored in Codemagic).
+  tatti-create-appstore-profile:
+    name: Tatti Til - create App Store profile
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    integrations:
+      app_store_connect: dcapp
+    triggering:
+      events: []
+    scripts:
+      - name: Create IOS_APP_STORE profile
+        script: |
+          set -euo pipefail
+          BUNDLE=com.tattitil.app
+          app-store-connect profiles list --type IOS_APP_STORE --json > profiles.json || true
+          python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open('profiles.json'))
+          except Exception:
+              d = []
+          print('existing app store profiles:', [(p['attributes']['name'], p['attributes']['profileState']) for p in d])
+          PY
+          app-store-connect bundle-ids list --bundle-id-identifier "$BUNDLE" --platform IOS --strict-match-identifier --json > bundle.json
+          BUNDLE_RID=$(python3 -c "import json;d=json.load(open('bundle.json'));print(d[0]['id'])")
+          echo "bundle resource id: $BUNDLE_RID"
+          app-store-connect certificates list --type IOS_DISTRIBUTION --json > certs1.json || echo "[]" > certs1.json
+          app-store-connect certificates list --type DISTRIBUTION --json > certs2.json || echo "[]" > certs2.json
+          CERT_IDS=$(python3 - <<'PY'
+          import json
+          ids = []
+          for f in ('certs1.json', 'certs2.json'):
+              try:
+                  for c in json.load(open(f)):
+                      print(c['attributes'].get('name'), c['attributes'].get('expirationDate'), c['id'], file=__import__('sys').stderr)
+                      ids.append(c['id'])
+              except Exception:
+                  pass
+          print(' '.join(dict.fromkeys(ids)))
+          PY
+          )
+          echo "certificate ids: $CERT_IDS"
+          app-store-connect profiles create \
+            --bundle-id-resource-id "$BUNDLE_RID" \
+            --certificate-ids $CERT_IDS \
+            --type IOS_APP_STORE \
+            --name "Tatti til app_store $(date +%s)"
+
   tatti-ios-appstore:
     name: Tatti Til iOS (App Store Connect upload)
     instance_type: mac_mini_m2
