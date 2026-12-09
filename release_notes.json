@@ -1,18 +1,6 @@
 [
   {
-    "language": "kk",
-    "text": "Қателер түзетілді: бейне сабақтар енді үзілмей толық ойнатылады. Тұрақтылық жақсартылды."
-  },
-  {
     "language": "ru",
     "text": "Исправлены ошибки: видеоуроки теперь воспроизводятся полностью, без остановки. Улучшена стабильность."
-  },
-  {
-    "language": "en-US",
-    "text": "Bug fixes: video lessons now play all the way through without stopping. Stability improvements."
-  },
-  {
-    "language": "en-GB",
-    "text": "Bug fixes: video lessons now play all the way through without stopping. Stability improvements."
   }
 ]
