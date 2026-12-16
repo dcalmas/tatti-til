@@ -9,6 +9,7 @@ import '../services/app_service.dart';
 import '../utils/image_preview.dart';
 import '../utils/next_screen.dart';
 import 'video_player_widget.dart';
+import 'youtube_embed_tile.dart';
 
 class HtmlBody extends ConsumerWidget {
   const HtmlBody({
@@ -50,9 +51,12 @@ class HtmlBody extends ConsumerWidget {
           tagsToExtend: {"iframe"},
           builder: (ExtensionContext eContext) {
             final String videoSource = eContext.attributes['src'].toString();
-            if (videoSource.contains('youtu') || videoSource.contains('vimeo')) {
+            if (videoSource.contains('youtu')) {
+              return YoutubeEmbedTile(videoUrl: videoSource);
+            }
+            if (videoSource.contains('vimeo')) {
               return VideoPlayerWidget(videoUrl: videoSource);
-            } 
+            }
             return Container();
           },
         ),
